@@ -56,6 +56,16 @@ body{
 /* Dans l'app Android (android/), ni l'APK ni le téléchargement de cartouche n'ont de sens. */
 .in-app .download-apk-btn,.in-app .cart-card .download-btn{display:none}
 .download-apk-btn:hover,.download-apk-btn:focus-visible{color:var(--accent)}
+.rt-btn{height:40px;padding:0 6px;font-family:inherit;font-size:11px;color:var(--text2);background:none;border:none;cursor:pointer;transition:color .15s}
+.rt-btn:hover,.rt-btn:focus-visible{color:var(--accent)}
+.rt-btn.old{color:var(--yellow)}
+.rt-notice{display:none;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--yellow);border-radius:8px;font-size:11px;line-height:1.5}
+.rt-notice.on{display:flex}
+.rt-notice span{flex:1}
+.rt-notice button{flex-shrink:0;min-height:40px;padding:0 12px;font-family:inherit;font-size:11px;font-weight:bold;color:var(--bg);background:var(--yellow);border:none;border-radius:6px;cursor:pointer}
+.setup-back{display:none;min-height:40px;padding:0 12px;font-family:inherit;font-size:11px;color:var(--text2);background:none;border:none;cursor:pointer}
+.setup-back.on{display:block}
+.setup-back:hover,.setup-back:focus-visible{color:var(--text)}
 
 .reset-btn,.admin-btn{font-size:9px;color:var(--text2);background:none;border:1px solid var(--border);padding:3px 8px;border-radius:4px;cursor:pointer;font-family:inherit;transition:all .15s}
 .reset-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -187,21 +197,24 @@ body{
     <div class="sub">web launcher</div>
   </div>
   <div class="card" id="s1">
-    <div class="card-head"><div class="badge">!</div><div class="card-title">PICO-8 runtime required</div></div>
-    <div class="card-desc">This launcher needs the PICO-8 web export to run cartridges.<br>Drop your own <b>pico8.dat</b> below — it stays in your browser and is never uploaded.</div>
+    <div class="card-head"><div class="badge">!</div><div class="card-title" id="setup-title">PICO-8 runtime required</div></div>
+    <div class="card-desc"><span id="setup-desc">This launcher needs the PICO-8 web export to run cartridges.</span><br>Drop your own <b>pico8.dat</b> below — it stays in your browser and is never uploaded.</div>
     <div class="dropzone" id="dz1">Drop pico8.dat here — or tap to browse<input type="file" id="f1" accept=".dat"></div>
     <div class="pbar" id="pb1"><div class="pfill" id="pf1"></div></div>
     <div class="log" id="log1"></div>
   </div>
+  <button class="setup-back" id="setup-back">&larr; Back to library</button>
 </div>
 
 <div id="step-library">
   <div class="lib-header">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABZUlEQVR4Ae3dIY4CMRiA0SlBcRGynmuAISEcgGvggGRXrl25GgUHAC6B4AB4LvCvXgTB/JN05j2JaDvtR2sbAKCXStc+KJpp5G7YoVN7NvAf6DcBCAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAAKjdsO0J47eJ1AlmP7nrv11S118mi+IGQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAeFN5/iFiHKkzPs52/ZXdKffAP5f/ztwN4AlAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEQNVK6zPeF5E5fIy+U5e/2R5Tx19/rVo9EzeAJwABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAVStd+6CPfUTm+Nd56dSeuQE8AQgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAAAKjOH1O0HaDSiFpiAAAAEHRFWHRMb2RlUE5HADIwMTEwMjIx41m2wQAAAABJRU5ErkJggg==" alt="PICO-8" style="height:28px;image-rendering:pixelated">
     <div class="lib-header-right">
+      <button class="rt-btn" id="rt-btn" title="Remplacer le pico8.dat" aria-label="Remplacer le pico8.dat"></button>
       <a href="/releases/Pico8_Online.apk" class="download-apk-btn" download="Pico8_Online.apk" title="Télécharger l'app Android" aria-label="Télécharger l'app Android"><svg viewBox="0 0 8 8" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3,0h1v1h-1zM4,0h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM1,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM0,6h1v1h-1zM7,6h1v1h-1zM0,7h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1z"/></svg></a>
     </div>
   </div>
+  <div class="rt-notice" id="rt-notice"><span id="rt-notice-text"></span><button id="rt-notice-btn">Update</button></div>
   <div id="cart-area">
     <div class="loading-lib" id="loading-msg" style="display:none"><span class="spinner"></span> Loading cartridges...</div>
     <div class="empty-lib" id="empty-msg" style="display:none">No cartridges yet.</div>
@@ -241,6 +254,31 @@ function parseDat(buf) {
   const d=new Uint8Array(buf),dv=new DataView(buf);const needle=[112,111,100,47,102,95,104,116,109,108,53,46,112,111,100];let namePos=-1;outer:for(let i=0;i<d.length-15;i++){for(let j=0;j<15;j++){if(d[i+j]!==needle[j])continue outer}namePos=i;break}if(namePos<0)throw new Error('pod/f_html5.pod not found');const firstCfil=namePos+64+76;const files={};const wanted=new Set(['src/pico8.js','src/shell.html','src/pico8_wasm.js','src/pico8_wasm.wasm']);let pos=firstCfil;
   while(pos+80<d.length){const m0=d[pos],m1=d[pos+1],m2=d[pos+2],m3=d[pos+3];const isCfil=(m0===99||m0===67)&&m1===70&&m2===73&&m3===76;if(!isCfil)break;const isCompressed=(m0===99);const uncompSize=dv.getUint32(pos+8,true);let ne=pos+12;while(ne<pos+76&&d[ne]!==0)ne++;const name=String.fromCharCode.apply(null,d.subarray(pos+12,ne));const dataStart=pos+76;const compSize=isCompressed?dv.getUint32(dataStart,true):uncompSize;const bodyStart=isCompressed?dataStart+4:dataStart;const compData=d.subarray(bodyStart,bodyStart+compSize);if(wanted.has(name)){files[name.split('/').pop()]=isCompressed?lz4Decompress(compData,uncompSize):compData.slice()}pos=bodyStart+compSize;while(pos<d.length-4){const a=d[pos],b=d[pos+1],c=d[pos+2],e=d[pos+3];if(((a===99||a===67)&&b===70&&c===73&&e===76))break;pos++}if(Object.keys(files).length>=4)break}
   return files;
+}
+
+// ============================================================
+//  VERSION DU RUNTIME
+// ============================================================
+// Celle qui a servi à enregistrer les cartouches les plus récentes. Un pico8.dat
+// plus ancien peut refuser leur syntaxe (ex. : `if … do`, accepté depuis la 0.2.6b).
+const RUNTIME_CONSEILLE='0.2.7';
+
+// Le runtime contient sa version en clair (« pico-8 0.2.7\0 ») : dans le .wasm, ou
+// dans l'image mémoire en base64 du .js. null si elle est introuvable.
+function runtimeVersion(files){
+  const latin1=b=>new TextDecoder('latin1').decode(b);
+  let mem='';
+  if(files['pico8_wasm.wasm'])mem=latin1(files['pico8_wasm.wasm']);
+  else{const m=latin1(files['pico8.js']).match(/memoryInitializer ?= ?"data:application\/octet-stream;base64,([^"]+)"/);if(m)mem=atob(m[1])}
+  const v=mem.match(/pico-8 (\d+\.\d+\.\d+[a-z]?)\0/i);
+  return v?v[1].toLowerCase():null;
+}
+// « 0.2.5g » < « 0.2.6 » < « 0.2.6b » < « 0.2.7 »
+function versionAnterieure(a,b){
+  const lire=v=>{const m=v.match(/^(\d+)\.(\d+)\.(\d+)([a-z]?)$/);return[+m[1],+m[2],+m[3],m[4]]};
+  const x=lire(a),y=lire(b);
+  for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]<y[i];
+  return false;
 }
 
 // ============================================================
@@ -319,6 +357,7 @@ async function downloadCart(cart){
 //  ÉTAT UI
 // ============================================================
 let runtimeFiles=null;
+let runtimeVer=null;
 let cartridges=[];
 const $=id=>document.getElementById(id);
 
@@ -326,8 +365,23 @@ function log1(msg,cls){const el=$('log1');el.classList.add('on');el.innerHTML+='
 function prog(p){$('pb1').classList.add('on');$('pf1').style.width=p+'%'}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2500)}
 function hideLoading(){$('step-loading').style.display='none'}
-function showSetup(){hideLoading();$('step-setup').classList.add('on')}
-function showLibrary(){hideLoading();$('step-setup').classList.remove('on');$('step-setup').style.display='none';$('step-library').classList.add('on')}
+function showSetup(){
+  hideLoading();$('step-library').classList.remove('on');
+  $('f1').value='';$('log1').innerHTML='';$('log1').classList.remove('on');$('pb1').classList.remove('on');$('pf1').style.width='0';
+  if(runtimeFiles){
+    $('setup-title').textContent='Replace pico8.dat';
+    $('setup-desc').textContent='Current version: '+(runtimeVer||'unknown')+'. Recommended: '+RUNTIME_CONSEILLE+' or later.';
+  }
+  $('setup-back').classList.toggle('on',!!runtimeFiles);
+  $('step-setup').style.display='';$('step-setup').classList.add('on');
+}
+function renderRuntime(){
+  const old=!!runtimeVer&&versionAnterieure(runtimeVer,RUNTIME_CONSEILLE);
+  $('rt-btn').textContent=runtimeVer||'pico8.dat';$('rt-btn').classList.toggle('old',old);
+  $('rt-notice').classList.toggle('on',old);
+  $('rt-notice-text').textContent=old?'Your pico8.dat is version '+runtimeVer+'. Cartridges made with '+RUNTIME_CONSEILLE+' may stop with a syntax error.':'';
+}
+function showLibrary(){hideLoading();renderRuntime();$('step-setup').classList.remove('on');$('step-setup').style.display='none';$('step-library').classList.add('on')}
 function catOf(c){return c.category||CART_CATEGORIES[CART_CATEGORIES.length-1]}
 
 // ============================================================
@@ -337,6 +391,7 @@ function parseAndSetRuntime(buf){
   const files=parseDat(buf);
   if(!files['shell.html'])throw new Error('shell.html missing');
   if(!files['pico8_wasm.js']&&!files['pico8.js'])throw new Error('No JS runtime');
+  runtimeVer=runtimeVersion(files);
   runtimeFiles=files;
 }
 function handleDatLocal(file){
@@ -422,6 +477,9 @@ dz1.addEventListener('dragover',e=>{e.preventDefault();dz1.classList.add('over')
 dz1.addEventListener('dragleave',()=>dz1.classList.remove('over'));
 dz1.addEventListener('drop',e=>{e.preventDefault();dz1.classList.remove('over');if(e.dataTransfer.files[0])handleDatLocal(e.dataTransfer.files[0])});
 $('f1').addEventListener('change',e=>{const f=e.target.files[0];if(f)handleDatLocal(f)});
+$('rt-btn').addEventListener('click',showSetup);
+$('rt-notice-btn').addEventListener('click',showSetup);
+$('setup-back').addEventListener('click',showLibrary);
 $('close-btn').addEventListener('click',exitGame);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('game').style.display==='block')exitGame()});
 
