@@ -46,3 +46,10 @@ le fichier tel quel, toujours.
 c'est un fichier sous licence Lexaloffle. Chaque visiteur dépose le sien, mis en
 cache par le navigateur dans IndexedDB. C'était déjà le fonctionnement en prod
 sur Railway.
+
+Sa version compte : un `pico8.dat` trop ancien refuse la syntaxe des cartouches
+récentes (`syntax error` au lancement). Le site affiche la version chargée en
+haut de la bibliothèque, permet de remplacer le fichier d'un clic dessus, et
+prévient si elle est antérieure à `RUNTIME_CONSEILLE` (dans `public/index.html`).
+Monter cette constante quand une cartouche est enregistrée avec un PICO-8 plus
+récent.
